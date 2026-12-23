@@ -4,8 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>&#8203;</title>
-<style>html,body{margin:0;height:100%;background:#fff}</style>
+<title>Rishabh · Magician</title>
+<meta name="description" content="Rishabh, magician.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0d13'/><rect x='11' y='7' width='10' height='15' rx='2' fill='%23f4f2ec'/><rect x='13' y='11' width='10' height='15' rx='2' fill='%23f4f2ec' stroke='%230b0d13'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-stage: oklch(13% 0.015 265); --color-light: oklch(80% 0.02 255); --color-ink: oklch(95% 0.01 85); --color-muted: oklch(70% 0.015 260);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; height: 100%; }
+body { min-height: 100svh; background: var(--color-stage); color: var(--color-ink); font-family: var(--font-display); }
+.stage { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); isolation: isolate; }
+@keyframes breathe { from { opacity: 0.85; } to { opacity: 1; } }
+.name { align-self: center; padding-bottom: 8vh; }
+h1 { margin: 0; font-weight: 600; font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: 0.95; letter-spacing: -0.02em; }
+p { margin: 0.6em 0 0; font-weight: 500; font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.75rem); color: var(--color-muted); }
+.figure { position: relative; isolation: isolate; justify-self: end; width: min(100%, 560px); margin: 0; }
+.figure::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 42%; width: 170%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-light) 75%, transparent), color-mix(in oklab, var(--color-light) 22%, transparent) 55%, transparent 100%);
+  animation: breathe 7s ease-in-out infinite alternate; pointer-events: none; }
+.figure img { display: block; width: 100%; height: auto; max-height: 92svh; object-fit: contain; object-position: bottom;
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%), linear-gradient(to right, transparent 0, black 14%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, black 78%, transparent 100%), linear-gradient(to right, transparent 0, black 14%); mask-composite: intersect; }
+@media (max-width: 44rem) {
+  .stage { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 12vh; }
+  .name { padding-bottom: 0; text-align: center; }
+  .figure { justify-self: center; width: min(92%, 440px); margin-top: 4vh; }
+}
+@media (prefers-reduced-motion: reduce) { .figure::before { animation: none; } }
+</style>
 </head>
-<body></body>
+<body>
+<main class="stage">
+  <div class="name">
+    <h1>Rishabh</h1>
+    <p>Magician</p>
+  </div>
+  <figure class="figure">
+    <img src="img/silhouette.png" width="1027" height="1464" alt="Silhouette of a magician letting a waterfall of cards fall from one hand to the other">
+  </figure>
+</main>
+</body>
 </html>
