@@ -40,28 +40,27 @@ a { color: inherit; }
 h1 { margin: 0; font: 600 clamp(3.75rem, 9vw, 7.5rem)/0.95 var(--font-display); letter-spacing: -0.02em; }
 .role { margin: 0.4em 0 0; font: italic 500 clamp(1.375rem, 2.6vw, 2rem) var(--font-display); color: var(--color-muted); }
 
-.fig { position: relative; isolation: isolate; justify-self: end; width: min(100%, 540px); aspect-ratio: 1023 / 1461; margin: 0; }
-.fig::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 42%; width: 170%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-light) 72%, transparent), color-mix(in oklab, var(--color-light) 20%, transparent) 55%, transparent 100%);
-  animation: breathe 7s ease-in-out infinite alternate; pointer-events: none; }
-@keyframes breathe { from { opacity: 0.82; } to { opacity: 1; } }
-.fig > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.fig .layer { object-fit: contain; }
-.fig .body, .fig svg, .fig .hands { -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%); mask-image: linear-gradient(to bottom, black 82%, transparent 100%); }
-
-/* the waterfall */
-.card { animation: fall var(--fall) linear infinite; animation-delay: calc(var(--i) * var(--fall) / -28); }
-.card rect { fill: var(--color-card); stroke: var(--color-card-edge); stroke-width: 1.4; }
-.card text { font: 700 17px var(--font-body); }
-.card .red { fill: var(--color-red); } .card .blk { fill: var(--color-black); }
-@keyframes fall {
-  0%   { transform: translate(480px, 176px) rotate(-1.5deg); opacity: 0; }
-  3%   { opacity: 1; }
-  50%  { transform: translate(506px, 760px) rotate(0.5deg); }
-  95%  { opacity: 1; }
-  100% { transform: translate(552px, 1342px) rotate(3deg); opacity: 0; }
-}
-
+.deckwrap { justify-self: center; align-self: center; display: grid; justify-items: center; gap: 28px; padding-bottom: 6vh; }
+.fan { position: relative; width: min(46vw, 520px); aspect-ratio: 1.35; perspective: 1400px; margin-bottom: 4%; }
+.fan::before { content: ""; position: absolute; inset: -20% -15% -10%; z-index: -1; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-light) 30%, transparent), transparent 75%); }
+.card { position: absolute; left: 50%; bottom: 6%; width: 30%; aspect-ratio: 5 / 7; margin-left: -15%; transform-origin: 50% 175%; transform: rotate(0deg); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; border: 0; padding: 0; background: none; border-radius: 10px; }
+.card .lift { position: absolute; inset: 0; transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1); transform-style: preserve-3d; }
+.card .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1); }
+.card.flipped .flip { transform: rotateY(180deg); }
+.card:hover .lift, .card:focus-visible .lift { transform: translateY(-9%); }
+.card:focus-visible { outline: none; }
+.card:focus-visible .back { outline: 2px solid var(--color-light); outline-offset: 3px; }
+.face, .back { position: absolute; inset: 0; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 12px 30px -14px oklch(0% 0 0 / 0.8), 0 0 0 1px oklch(100% 0 0 / 0.08); }
+.back { background:
+  radial-gradient(circle at 50% 50%, transparent 30%, oklch(20% 0.03 260) 31%, oklch(20% 0.03 260) 33%, transparent 34%),
+  repeating-linear-gradient(45deg, oklch(30% 0.05 260) 0 2px, oklch(24% 0.045 260) 2px 9px),
+  repeating-linear-gradient(-45deg, oklch(30% 0.05 260) 0 2px, transparent 2px 9px), oklch(24% 0.045 260);
+  border: 6px solid var(--color-card); }
+.face { transform: rotateY(180deg); background: var(--color-card); color: var(--color-black); display: grid; place-items: center; font-family: var(--font-display); }
+.face .ix { position: absolute; left: 9%; top: 6%; display: grid; justify-items: center; line-height: 0.9; font-weight: 600; font-size: clamp(1rem, 2.4vw, 1.6rem); }
+.face .ix.b { left: auto; top: auto; right: 9%; bottom: 6%; transform: rotate(180deg); }
+.face .pip { font-size: clamp(3rem, 9vw, 6rem); line-height: 1; }
+.pick { margin: 0; font: italic 500 1.25rem var(--font-display); color: var(--color-muted); min-height: 1.5em; text-align: center; }
 /* sections */
 section.block { padding: clamp(72px, 10vw, 128px) 0; border-top: 1px solid var(--color-rule); }
 h2 { margin: 0 0 0.6em; font: 600 clamp(2.25rem, 4.5vw, 3.25rem)/1 var(--font-display); letter-spacing: -0.01em; }
@@ -79,10 +78,11 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--color-rule); color: v
 @media (max-width: 52rem) {
   .hero { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 8vh; min-height: 0; }
   .name { text-align: center; padding-bottom: 0; }
-  .fig { justify-self: center; width: min(92%, 420px); margin-top: 4vh; }
+  .fan { width: min(86vw, 420px); }
+  .deckwrap { margin-top: 6vh; }
   .videos { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .card { animation: none; } .fig::before { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .card, .card .lift, .card .flip { transition: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -99,11 +99,10 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--color-rule); color: v
       <h1>Rishabh</h1>
       <p class="role">Magician</p>
     </div>
-    <figure class="fig" aria-label="Silhouette of a magician with a waterfall of cards falling from one hand into the other">
-      <img class="layer body" src="img/body.png" width="1023" height="1461" alt="">
-      <svg viewBox="0 0 1023 1461" aria-hidden="true"><g id="cards"></g></svg>
-      <img class="layer hands" src="img/hands.png" width="1023" height="1461" alt="">
-    </figure>
+    <div class="deckwrap">
+      <div class="fan" id="fan" aria-label="A fan of playing cards. Pick any card."></div>
+      <p class="pick" id="pick">Pick any card.</p>
+    </div>
   </div>
 
   <section class="block about" id="about" aria-labelledby="about-h">
@@ -133,17 +132,27 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--color-rule); color: v
 
 <script>
 (() => {
-  // 28 cards stream down from under the top fingers into the cupped hand.
-  const g = document.getElementById('cards'), NS = 'http://www.w3.org/2000/svg';
-  const ranks = ['A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'], suits = [['♠', 'blk'], ['♥', 'red'], ['♣', 'blk'], ['♦', 'red']];
+  // A fan of nine cards opens like a pressure fan. Whichever card you pick, it is the ace of spades.
+  const fan = document.getElementById('fan'), pick = document.getElementById('pick'), N = 9, SPREAD = 56;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (let i = 0; i < 28; i++) {
-    const [s, cls] = suits[(i * 3) % 4], r = ranks[(i * 5) % 13];
-    const c = document.createElementNS(NS, 'g'); c.setAttribute('class', 'card'); c.style.setProperty('--i', i);
-    c.innerHTML = `<rect x="-64" y="-24" width="128" height="48" rx="5"/><text x="-54" y="-3" class="${cls}">${r}</text><text x="-54" y="16" class="${cls}">${s}</text><text x="44" y="8" class="${cls}" font-size="22">${s}</text>`;
-    if (still) { const t = i / 27; c.setAttribute('transform', `translate(${480 + 72 * t * t} ${176 + 1166 * t})`); }
-    g.appendChild(c);
-  }
+  const face = '<span class="ix"><span>A</span><span>♠</span></span><span class="pip">♠</span><span class="ix b"><span>A</span><span>♠</span></span>';
+  const cards = Array.from({ length: N }, (_, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'card';
+    b.setAttribute('aria-label', `Card ${i + 1}`);
+    b.innerHTML = `<span class="lift"><span class="flip"><span class="back"></span><span class="face" aria-hidden="true">${face}</span></span></span>`;
+    fan.appendChild(b); return b;
+  });
+  const angle = i => -SPREAD / 2 + (SPREAD / (N - 1)) * i;
+  const open = () => cards.forEach((c, i) => { c.style.transform = `rotate(${angle(i)}deg)`; c.style.transitionDelay = still ? '0ms' : `${i * 45}ms`; });
+  if (still) open(); else setTimeout(open, 400);
+  let flipped = null;
+  fan.addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    if (flipped && flipped !== c) flipped.classList.remove('flipped');
+    c.classList.toggle('flipped'); flipped = c.classList.contains('flipped') ? c : null;
+    pick.textContent = flipped ? 'The ace of spades. Try another.' : 'Pick any card.';
+    c.setAttribute('aria-label', flipped ? 'The ace of spades' : c.getAttribute('aria-label'));
+  });
 })();
 </script>
 </body>
